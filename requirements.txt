@@ -1,0 +1,28 @@
+# Every entry here is actually imported somewhere in this repository.
+# Verified against eudr_monitor/*.py and both notebooks.
+#
+# Nothing is pinned, so a fresh install resolves current releases. The version
+# combination this release was last exercised against, including the memory and
+# runtime figures in the README and the numbers asserted in tests/test_smoke.py,
+# is Python 3.12 with numpy 2.5.2 and scipy 1.18.0. Pin those if you need the
+# figures to reproduce exactly.
+
+# --- eudr_monitor package ---------------------------------------------------
+numpy                 # arrays and index arithmetic, all three modules
+requests              # CDSE OAuth2, Catalog and Process API calls (api.py)
+scipy                 # ndimage filters: median/uniform/maximum/minimum
+rasterio              # reading the downloaded GeoTIFFs and JP2 band files
+
+# --- notebooks --------------------------------------------------------------
+matplotlib>=3.4       # figures; >=3.4 for Colormap.copy(), used for the
+                      # transparent-NaN deforestation overlay
+folium                # interactive Leaflet map with the deforestation overlay
+
+# --- optional, guarded by try/except in the notebook ------------------------
+scikit-learn          # PCA panel of the embedding visualisation; the notebook
+                      # falls back to a raw 3-dimension projection without it
+python-dotenv         # loads CDSE_CLIENT_ID / CDSE_CLIENT_SECRET from .env;
+                      # without it, export the variables in your shell instead
+
+# Not listed on purpose: Jupyter itself. Install it however you prefer, e.g.
+#   pip install jupyterlab

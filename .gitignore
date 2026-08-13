@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+tessera_env/
+
+# Credentials - never commit these
+.env
+.env.local
+*.pem
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Downloaded imagery and analysis products.
+# GeoTIFFs from the Process API, NPZ feature stacks, generated maps and
+# reports all land here. They are reproducible from the notebook and are
+# far too large for version control.
+sentinel_data/
+*.tif
+*.tiff
+*.jp2
+*.SAFE/
+*.npz
+*_interactive_map.html
